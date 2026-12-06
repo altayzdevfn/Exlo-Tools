@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exlo Tools</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- animated ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="grain"></div>
+  </div>
+
+  <!-- splash -->
+  <div id="splash" aria-hidden="true">
+    <img src="assets/logo.png" alt="" class="splash-logo" />
+    <div class="splash-title">Exlo Tools</div>
+    <div class="splash-ver">v2</div>
+    <div class="splash-load"><i></i></div>
+    <div class="splash-status"><span class="st1">Loading tools…</span><span class="st2">Connecting to After Effects…</span></div>
+  </div>
+
+  <div id="app">
+    <header class="top bar2">
+      <div class="logo-wrap"><img src="assets/logo.png" alt="Exlo Tools logo" class="logo" /></div>
+      <div class="brand-text">
+        <h1>Exlo Tools</h1>
+        <div class="brand-sub">v2 · by altayz</div>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="text" placeholder="Search tools" autocomplete="off" spellcheck="false" />
+        <kbd>/</kbd>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings"></button>
+      <i class="dot" id="statusDot" title="Connecting…"></i>
+      <div class="set-menu" id="setMenu">
+        <button class="set-row" data-set="pro"><span><b>Clean look</b><small>Flat, neutral, AE-style panel</small></span><i class="switch" id="swPro"><i></i></i></button>
+        <button class="set-row" data-set="calm"><span><b>Calm mode</b><small>Stop the background motion</small></span><i class="switch" id="swCalm"><i></i></i></button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist">
+      <div class="tab-indicator" id="tabIndicator"></div>
+    </nav>
+
+    <main id="content" class="content"></main>
+
+    <footer class="bottom">
+      <button class="undo-btn" id="undoBtn" title="Undo last action (Ctrl/Cmd+Z)">
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Undo
+      </button>
+      <div class="status-msg"><span id="compText">Connecting…</span><span id="statusMsg"></span></div>
+      <div class="credits" title="Exlo Tools · made by altayz · all rights reserved">&copy; Exlo &middot; altayz</div>
+    </footer>
+  </div>
+
+  <!-- options bottom sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+  <section id="sheet" class="sheet" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-icon" id="sheetIcon"></div>
+      <div>
+        <h2 id="sheetTitle"></h2>
+        <p id="sheetDesc"></p>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-actions">
+      <button class="ghost-btn" id="sheetReset">Reset</button>
+      <button class="primary-btn" id="sheetRun"><span>Create</span></button>
+    </div>
+  </section>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="js/tools.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
